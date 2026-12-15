@@ -1,3 +1,3 @@
-import Deflate from './Deflate';
+﻿import Deflate from './Deflate.jsx';
 
 export default Deflate;
