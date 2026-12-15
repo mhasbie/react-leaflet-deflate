@@ -1,4 +1,4 @@
-/*! react-leaflet-deflate v3.3.0 | MIT */
+/*! react-leaflet-deflate v3.3.1 | MIT */
 'use strict';
 
 var React = require('react');
