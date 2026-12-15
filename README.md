@@ -13,7 +13,7 @@ for [react-leaflet](https://github.com/PaulLeCam/react-leaflet).
 
 Substitutes polygons and lines with markers when their screen size falls below a defined threshold.
 
-*Tested with React 19.2.0, Leaflet 1.9.4, React-Leaflet 5.0.0, React-Leaflet 4.0.0, Leaflet.Deflate 2.1.0*
+*Tested with React 19.3.1, Leaflet 1.9.4, React-Leaflet 5.0.0, Leaflet.Deflate 2.1.0, and leaflet.markercluster 1.5.3 and 2.0.0*
 
 ![Example](https://cloud.githubusercontent.com/assets/159510/7164588/090c06fe-e399-11e4-956d-0283ef7e69cf.gif)
 
@@ -92,7 +92,7 @@ Option          | Type      | Default | Description
 
 For instructions on the browser debug example, see [example/README.md](example/README.md).
 
-Run the Jest/React Testing Library unit suite with:
+Run the Vitest/React Testing Library unit suite with:
 
 ```bash
 npm test
