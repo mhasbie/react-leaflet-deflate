@@ -1,4 +1,4 @@
-/*! react-leaflet-deflate v3.3.0 | MIT */
+/*! react-leaflet-deflate v3.3.1 | MIT */
 import React, { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';

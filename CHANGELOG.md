@@ -1,6 +1,10 @@
 react-leaflet-deflate Changelog
 =========================
 
+## 3.3.1 (2026-12-15)
+
+* Fix the standalone react-leaflet v5 example and demo page, which failed to load: pin `leaflet@1.9.4` for both `react-leaflet` and `react-leaflet-deflate` via esm.sh `?deps=leaflet@1.9.4` in the import map, and remove the separate `@react-leaflet/core`, `Leaflet.Deflate`, and `leaflet.markercluster` import-map entries.
+
 ## 3.3.0 (2026-12-15)
 
 * Breaking: remove the UMD bundles and the `unpkg`/`jsdelivr` package fields. Browser/CDN users should load the ESM bundle via an import map or an `+esm` CDN URL (see the standalone react-leaflet v5 example) instead of the `ReactLeafletDeflate` global.
