@@ -1,6 +1,6 @@
 {
 	"name": "react-leaflet-deflate",
-	"version": "3.2.1",
+	"version": "3.3.0",
 	"description": "React wrapper of Leaflet.Deflate. Substitues polygons and lines with markers when screen size falls below a defined threshold.",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.js",
@@ -52,7 +52,6 @@
 		"vitest": "^4.1.6",
 		"rollup": "^4.71.0",
 		"rollup-plugin-esbuild": "^6.2.1",
-		"@rollup/plugin-terser": "^1.1.0",
 		"esbuild": "^0.28.2"
 	},
 	"dependencies": {
@@ -67,8 +66,6 @@
 		},
 		"./package.json": "./package.json"
 	},
-	"unpkg": "./dist/react-leaflet-deflate.min.js",
-	"jsdelivr": "./dist/react-leaflet-deflate.min.js",
 	"files": [
 		"dist",
 		"README.md",

@@ -1,6 +1,11 @@
 react-leaflet-deflate Changelog
 =========================
 
+## 3.3.0 (2026-12-15)
+
+* Breaking: remove the UMD bundles and the `unpkg`/`jsdelivr` package fields. Browser/CDN users should load the ESM bundle via an import map or an `+esm` CDN URL (see the standalone react-leaflet v5 example) instead of the `ReactLeafletDeflate` global.
+* Remove the `@rollup/plugin-terser` devDependency.
+
 ## 3.2.1 (2026-12-15)
 
 * Update development dependencies, including webpack-cli 7 and React 19.3.
