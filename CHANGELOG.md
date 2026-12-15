@@ -1,6 +1,13 @@
 react-leaflet-deflate Changelog
 =========================
 
+## 3.2.1 (2026-12-15)
+
+* Update development dependencies, including Jest 30, webpack-cli 7, and React 19.3.
+* Add compatibility with `leaflet.markercluster` 2.x while retaining 1.x support.
+* Remove the `deepmerge` override.
+* Remaining moderate `glob`/`minimatch` advisories affect development dependencies; Babel 8 is deferred until the Jest dependency tree supports it.
+
 ## 3.1.3 (2026-11-14)
 
 * Fix UMD build runtime error when `markerCluster` is enabled: use Leaflet's `DomUtil.addClass` instead of the mis-externalized `@react-leaflet/core` helper.

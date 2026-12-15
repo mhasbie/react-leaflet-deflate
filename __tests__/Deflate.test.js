@@ -54,6 +54,10 @@ const data = {
 };
 
 describe('Deflate', () => {
+  beforeAll(() => {
+    window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+  });
+
   afterEach(() => {
     jest.restoreAllMocks();
   });

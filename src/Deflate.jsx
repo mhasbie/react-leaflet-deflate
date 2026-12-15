@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
-import 'leaflet.markercluster';
+import * as MarkerCluster from 'leaflet.markercluster';
 import 'Leaflet.Deflate';
 
 
@@ -21,7 +21,9 @@ function Deflate(props) {
 		if (markerCluster) {
 			initMapClasses();
 
-			const markerLayer = L.markerClusterGroup();
+			const markerLayer = typeof L.markerClusterGroup === 'function'
+				? L.markerClusterGroup()
+				: new MarkerCluster.MarkerClusterGroup();
 			deflateProps.markerLayer = markerLayer;
 		}
 
