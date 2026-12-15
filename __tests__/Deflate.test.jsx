@@ -1,8 +1,7 @@
-/* global describe, expect, it, jest */
-
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { MapContainer, TileLayer } from 'react-leaflet';
 import L from 'leaflet';
@@ -55,11 +54,11 @@ const data = {
 
 describe('Deflate', () => {
   beforeAll(() => {
-    window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false });
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('Should instantiate a Deflate layer when rendered inside a map', () => {
@@ -94,7 +93,7 @@ describe('Deflate', () => {
     render(
       <MapContainer center={[0, 0]} zoom={1} minZoom={1} maxZoom={22} style={{ height: 400, width: 600 }}>
         <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-        <Deflate data={data} cluster={true} minSize={20} />
+        <Deflate data={data} markerCluster={true} minSize={20} />
       </MapContainer>
     );
     const markers = screen.getAllByRole('button', { name: "Marker" });
@@ -117,11 +116,11 @@ describe('Deflate', () => {
   });
 
   it('forwards GeoJSON options and the minimum size to Leaflet', () => {
-    const style = jest.fn(() => ({ color: 'red' }));
-    const filter = jest.fn(() => true);
-    const onEachFeature = jest.fn();
-    const geoJSONSpy = jest.spyOn(L, 'geoJSON');
-    const initializeSpy = jest.spyOn(L.Deflate.prototype, 'initialize');
+    const style = vi.fn(() => ({ color: 'red' }));
+    const filter = vi.fn(() => true);
+    const onEachFeature = vi.fn();
+    const geoJSONSpy = vi.spyOn(L, 'geoJSON');
+    const initializeSpy = vi.spyOn(L.Deflate.prototype, 'initialize');
 
     render(
       <MapContainer center={[0, 0]} zoom={1} minZoom={1} maxZoom={22} style={{ height: 400, width: 600 }}>
@@ -147,8 +146,8 @@ describe('Deflate', () => {
   });
 
   it('replaces its Leaflet layer when props change and removes it on unmount', () => {
-    const addLayerSpy = jest.spyOn(L.Map.prototype, 'addLayer');
-    const removeLayerSpy = jest.spyOn(L.Map.prototype, 'removeLayer');
+    const addLayerSpy = vi.spyOn(L.Map.prototype, 'addLayer');
+    const removeLayerSpy = vi.spyOn(L.Map.prototype, 'removeLayer');
     const updatedData = {
       ...data,
       features: data.features.slice(0, 1),

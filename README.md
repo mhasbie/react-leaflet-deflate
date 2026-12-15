@@ -92,7 +92,7 @@ Option          | Type      | Default | Description
 
 For instructions on the browser debug example, see [example/README.md](example/README.md).
 
-Run the Jest/React Testing Library unit suite with:
+Run the Vitest/React Testing Library unit suite with:
 
 ```bash
 npm test

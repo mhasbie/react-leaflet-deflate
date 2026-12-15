@@ -3,10 +3,11 @@ react-leaflet-deflate Changelog
 
 ## 3.2.1 (2026-12-15)
 
-* Update development dependencies, including Jest 30, webpack-cli 7, and React 19.3.
+* Update development dependencies, including webpack-cli 7 and React 19.3.
+* Migrate unit tests from Jest to Vitest (React Testing Library).
 * Add compatibility with `leaflet.markercluster` 2.x while retaining 1.x support.
 * Remove the `deepmerge` override.
-* Remaining moderate `glob`/`minimatch` advisories affect development dependencies; Babel 8 is deferred until the Jest dependency tree supports it.
+* Remaining moderate `glob`/`minimatch` advisories affect development dependencies.
 
 ## 3.1.3 (2026-11-14)
 

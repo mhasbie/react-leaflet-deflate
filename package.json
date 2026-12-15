@@ -12,8 +12,8 @@
 		"clean:lib": "rm -Rf ./lib",
 		"compile:lib": "babel ./src --out-dir lib",
 		"prepublishOnly": "npm run build",
-		"test": "jest",
-		"test:unit": "jest",
+		"test": "vitest run",
+		"test:unit": "vitest run",
 		"test:e2e": "playwright test",
 		"test:e2e:build": "webpack --config webpack.e2e.config.js",
 		"debug:example": "node tests/e2e/server.js",
@@ -46,39 +46,24 @@
 		"@babel/cli": "^7.29.17",
 		"@babel/core": "^7.29.19",
 		"@babel/plugin-transform-class-properties": "^7.29.17",
-		"@babel/plugin-transform-modules-commonjs": "^7.29.17",
 		"@babel/preset-env": "^7.29.17",
 		"@babel/preset-react": "^7.29.17",
 		"@playwright/test": "^1.66.0",
 		"@testing-library/dom": "^10.4.2",
-		"@testing-library/jest-dom": "^8.0.0",
+		"@testing-library/jest-dom": "^6.9.1",
 		"@testing-library/react": "^16.3.3",
-		"babel-jest": "~30.4.1",
 		"babel-loader": "^10.1.1",
-		"jest": "~30.4.2",
-		"jest-environment-jsdom": "~30.4.1",
+		"jsdom": "^29.0.2",
 		"leaflet": "^1.9.4",
 		"leaflet.markercluster": "^2.0.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-leaflet": "^5.0.0",
+		"vitest": "^4.1.6",
 		"webpack": "^5.113.0",
 		"webpack-cli": "^7.3.3"
 	},
 	"dependencies": {
 		"Leaflet.Deflate": "^2.1.0"
-	},
-	"jest": {
-		"collectCoverage": true,
-		"testEnvironment": "jsdom",
-		"transform": {
-			"^.+\\.[jt]sx?$": "babel-jest"
-		},
-		"testMatch": [
-			"**/__tests__/**/?(*.)+(spec|test).[jt]s?(x)"
-		],
-		"transformIgnorePatterns": [
-			"[/\\\\]node_modules[/\\\\](?!(react-leaflet|@react-leaflet|leaflet\\.markercluster|leaflet|Leaflet\\.Deflate)([/\\\\]|$))"
-		]
 	}
 }
